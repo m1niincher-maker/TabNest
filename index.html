@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TabNest</title>
+
+  <style>
+    /* make page dark and sleek */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: #e5e7eb;
+    }
+
+    .page {
+      width: 100vw;
+      min-height: 100vh;
+      padding: 40px;
+      box-sizing: border-box;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 44px;
+    }
+
+    .logo-area h1 {
+      margin: 0;
+      font-size: 52px;
+      color: #e5e7eb;
+      letter-spacing: 0.2px;
+    }
+
+    .logo-area p {
+      margin-top: 8px;
+      color: #9ca3af;
+      font-size: 18px;
+      line-height: 1.4;
+      max-width: 520px;
+    }
+
+    .right-header {
+      text-align: right;
+      width: 520px;
+    }
+
+    .search-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .search-row input {
+      padding: 14px;
+      width: 360px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      outline: none;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 18px;
+    }
+
+    .search-row button {
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .search-results {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 10px;
+      display: none;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .result-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #e5e7eb;
+    }
+
+    .result-item:hover {
+      background: #1e293b;
+    }
+
+    .result-small {
+      color: #9ca3af;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .add-session-title {
+      font-weight: bold;
+      margin-top: 18px;
+      margin-bottom: 10px;
+      color: #e5e7eb;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .add-session-panel {
+      background: #020617;
+      border: 1px solid #334155;
+      padding: 20px;
+      border-radius: 24px;
+      width: 520px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .add-session-panel label {
+      display: block;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-size: 16px;
+    }
+
+    .add-session-panel input,
+    .add-session-panel select {
+      width: 100%;
+      padding: 14px;
+      box-sizing: border-box;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      outline: none;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 16px;
+    }
+
+    .input-error {
+      border: 1px solid #f87171 !important;
+    }
+
+    .error-text {
+      color: #f87171;
+      font-size: 14px;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    .add-session-panel button {
+      margin-top: 16px;
+      float: right;
+      padding: 14px 22px;
+      border-radius: 16px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .cards-area {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 24px;
+      padding: 22px;
+      box-sizing: border-box;
+      min-height: 240px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .card-header-title {
+      font-weight: bold;
+      color: #e5e7eb;
+      font-size: 20px;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .website-box {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 15px;
+      color: #e5e7eb;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-buttons {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .card-buttons button {
+      flex: 1;
+      padding: 16px 14px;
+      border-radius: 18px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .delete-btn {
+      background: #7f1d1d;
+      color: #fecaca;
+      border: none;
+      border-radius: 16px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.60);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .dialog {
+      background: #020617;
+      border-radius: 26px;
+      padding: 26px 26px 18px;
+      width: 560px;
+      box-sizing: border-box;
+      border: 1px solid #334155;
+      color: #e5e7eb;
+    }
+
+    .dialog-title {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .dialog-buttons {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dialog-buttons button {
+      padding: 14px 20px;
+      min-width: 160px;
+      border-radius: 18px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="logo-area">
+        <h1>TabNest</h1>
+        <p>Save, re-open, and manage libraries of tabs to optimize your study session</p>
+      </div>
+
+      <div class="right-header">
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="Search URL…">
+          <button id="searchBtn">Search</button>
+        </div>
+        <div id="searchResults" class="search-results"></div>
+
+        <div class="add-session-title">Add Session</div>
+        <div class="add-session-panel">
+          <label>Session Name:</label>
+          <input id="sessionName" type="text">
+          <label>Session Description:</label>
+          <input id="sessionDesc" type="text">
+          <label>Color Tag:</label>
+          <select id="sessionColor">
+            <option value="">Choose…</option>
+            <option>Blue</option>
+            <option>Green</option>
+            <option>Red</option>
+            <option>Yellow</option>
+            <option>Purple</option>
+          </select>
+          <div id="sessionError" class="error-text"></div>
+          <button onclick="addSession()">Add</button>
+          <div style="clear:both"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cardsArea" class="cards-area"></div>
+  </div>
+
+<!-- ADD WEBSITE DIALOG -->
+<div id="dialogBackdrop" class="dialog-backdrop">
+  <div class="dialog" style="width:600px; padding:40px; box-sizing:border-box;">
+
+    <div class="dialog-title" style="font-size:36px; margin-bottom:40px;">
+      Add a Website
+    </div>
+
+    <label style="font-size:22px;">URL:</label>
+    <input id="websiteURL" type="text" style="
+      width:100%;
+      padding:20px;
+      border-radius:28px;
+      border:1px solid #334155;
+      background:#020617;
+      color:#e5e7eb;
+      font-size:22px;
+      margin-top:12px;
+      margin-bottom:30px;
+      box-sizing:border-box;
+    ">
+
+    <label style="font-size:22px;">Rename (optional):</label>
+    <input id="websiteLabel" type="text" style="
+      width:100%;
+      padding:20px;
+      border-radius:28px;
+      border:1px solid #334155;
+      background:#020617;
+      color:#e5e7eb;
+      font-size:22px;
+      margin-top:12px;
+      box-sizing:border-box;
+    ">
+
+    <div id="dialogError" style="color:#f87171; margin-top:20px;"></div>
+
+    <div style="
+      display:flex;
+      justify-content:space-between;
+      gap:30px;
+      margin-top:70px;
+    ">
+      <button onclick="closeDialog()" style="
+        flex:1;
+        padding:22px;
+        border-radius:40px;
+        border:1px solid #334155;
+        background:#1e293b;
+        color:#e5e7eb;
+        font-size:26px;
+        cursor:pointer;
+      ">Cancel</button>
+
+      <button onclick="saveWebsite()" style="
+        flex:1;
+        padding:22px;
+        border-radius:40px;
+        border:1px solid #334155;
+        background:#1e293b;
+        color:#e5e7eb;
+        font-size:26px;
+        cursor:pointer;
+      ">Add</button>
+    </div>
+
+  </div>
+</div>
+
+  <!-- EDIT WEBSITES DIALOG (NEW) -->
+  <div id="editBackdrop" class="dialog-backdrop">
+    <div class="dialog">
+      <div class="dialog-title">Edit Websites</div>
+      <div id="editWebsitesList"></div>
+      <div class="dialog-buttons">
+        <button onclick="closeEditWebsites()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let sessions = JSON.parse(localStorage.tabnest || "[]");
+    const $ = q => document.querySelector(q);
+    const id = () => "s" + Date.now() + Math.random().toString(36).slice(2);
+    const fix = u => u.trim() && !/^https?:/.test(u.trim()) ? "https://" + u.trim() : u.trim();
+
+    const nameInput = $("#sessionName");
+    const colorInput = $("#sessionColor");
+    const errorBox = $("#sessionError");
+
+    nameInput.addEventListener("input", clearSessionError);
+    colorInput.addEventListener("change", clearSessionError);
+
+    function clearSessionError(){
+      errorBox.textContent = "";
+      nameInput.classList.remove("input-error");
+      colorInput.classList.remove("input-error");
+    }
+
+    function addSession(){
+      const name = nameInput.value.trim();
+      const color = colorInput.value;
+
+      if(!name || !color){
+        errorBox.textContent = "Session name and color tag are required.";
+        if(!name) nameInput.classList.add("input-error");
+        if(!color) colorInput.classList.add("input-error");
+        return;
+      }
+
+      sessions.push({
+        id:id(),
+        name:name,
+        description:$("#sessionDesc").value.trim(),
+        color:color,
+        websites:[]
+      });
+
+      localStorage.tabnest = JSON.stringify(sessions);
+      nameInput.value = $("#sessionDesc").value = colorInput.value = "";
+      clearSessionError();
+      render();
+    }
+
+    function deleteSession(id){
+      sessions = sessions.filter(x => x.id !== id);
+      localStorage.tabnest = JSON.stringify(sessions);
+      render();
+    }
+
+    function openSessionTabs(id){
+      const s = sessions.find(x=>x.id===id);
+      if(!s) return;
+      s.websites.forEach(w=> window.open(fix(w.url), "_blank"));
+    }
+
+    function runSearch(){
+      const q = $("#searchInput").value.trim().toLowerCase();
+      const box = $("#searchResults");
+      box.innerHTML = "";
+      if(!q){ box.style.display = "none"; return;}
+      const out = [];
+      sessions.forEach(s=>{
+        s.websites.forEach(w=>{
+          const hay = (w.label + " " + w.url).toLowerCase();
+          if(hay.includes(q)) out.push({
+            title: w.label || w.url,
+            sub:  s.name + " • " + w.url,
+            action: ()=> window.open(fix(w.url), "_blank")
+          });
+        });
+      });
+      if(!out.length){ box.innerHTML = "<div class='result-item' style='cursor:default'>No results</div>"; }
+      else out.slice(0,12).forEach(i=>{
+        const row = document.createElement("div");
+        row.className = "result-item";
+        row.innerHTML = `<div>${i.title}</div><div class='result-small'>${i.sub}</div>`;
+        row.onclick = i.action;
+        box.appendChild(row);
+      });
+      box.style.display = "block";
+    }
+
+    $("#searchBtn").addEventListener("click", runSearch);
+    $("#searchInput").addEventListener("input", runSearch);
+
+    function render(){
+      const box = $("#cardsArea");
+      box.innerHTML = "";
+      if(!sessions.length){
+        box.innerHTML = "<div style='color:#9ca3af;font-size:15px'>No sessions yet. Create one →</div>";
+        return;
+      }
+
+      sessions.forEach(s=>{
+        const sites = s.websites.slice(0,3)
+  .map(w=>`<div class="website-box">${w.label||w.url}</div>`)
+  .join("");
+
+const extra = s.websites.length > 3
+  ? `<div style="color:#9ca3af;font-size:14px;margin-top:6px">+${s.websites.length-3} more...</div>`
+  : "";
+
+        box.insertAdjacentHTML("beforeend",`
+          <div class="card">
+            <div class="card-header">
+              <span>Session</span>
+              <div>
+                <span class="card-header-title">${s.name}</span>
+                <span class="color-dot" style="background:${s.color}"></span>
+                <button class="delete-btn" onclick="deleteSession('${s.id}')">✖</button>
+              </div>
+            </div>
+            <div>${sites||"(No websites yet)"}${extra}</div>
+            <div class="card-buttons">
+              <button onclick="openSessionTabs('${s.id}')">Open set</button>
+              <button onclick="openEditWebsites('${s.id}')">Edit Websites</button>
+              <button onclick="openDialog('${s.id}')">Add Website</button>
+            </div>
+          </div>`);
+      });
+    }
+
+    
+    /* -------- ADD WEBSITE DIALOG FUNCTIONS -------- */
+
+let activeSessionId = null;
+
+function openDialog(id){
+  activeSessionId = id;
+
+  document.getElementById("websiteLabel").value = "";
+  document.getElementById("websiteURL").value = "";
+  document.getElementById("dialogError").textContent = "";
+
+  document.getElementById("dialogBackdrop").style.display = "flex";
+}
+
+function closeDialog(){
+  activeSessionId = null;
+  document.getElementById("dialogBackdrop").style.display = "none";
+}
+
+function saveWebsite(){
+  const label = document.getElementById("websiteLabel").value.trim();
+  const url = document.getElementById("websiteURL").value.trim();
+  const error = document.getElementById("dialogError");
+
+  if(!url){
+    error.textContent = "URL is required.";
+    return;
+  }
+
+  const s = sessions.find(x=>x.id===activeSessionId);
+  if(!s) return;
+
+  s.websites.push({
+    label: label,
+    url: url
+  });
+
+  localStorage.tabnest = JSON.stringify(sessions);
+
+  closeDialog();
+  render();
+}
+   
+   
+
+    /* -------- NEW EDIT WEBSITE FUNCTIONS -------- */
+
+    let editingSessionId = null;
+
+    function openEditWebsites(id){
+      editingSessionId = id;
+      const s = sessions.find(x=>x.id===id);
+      if(!s) return;
+
+      const list = document.getElementById("editWebsitesList");
+      list.innerHTML = "";
+
+      if(!s.websites.length){
+        list.innerHTML = "<div style='color:#9ca3af'>(No websites in this session)</div>";
+      } else {
+        s.websites.forEach((w,index)=>{
+          const row = document.createElement("div");
+          row.style.display = "flex";
+          row.style.justifyContent = "space-between";
+          row.style.alignItems = "center";
+          row.style.marginBottom = "10px";
+
+          row.innerHTML = `
+            <div style="max-width:400px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              ${w.label||w.url}
+            </div>
+            <button onclick="deleteWebsite(${index})"
+              style="background:#7f1d1d;color:#fecaca;border:none;border-radius:12px;padding:6px 12px;cursor:pointer">
+              Remove
+            </button>
+          `;
+
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById("editBackdrop").style.display = "flex";
+    }
+
+    function closeEditWebsites(){
+      editingSessionId = null;
+      document.getElementById("editBackdrop").style.display = "none";
+    }
+
+    function deleteWebsite(index){
+      const s = sessions.find(x=>x.id===editingSessionId);
+      if(!s) return;
+
+      s.websites.splice(index,1);
+      localStorage.tabnest = JSON.stringify(sessions);
+
+      openEditWebsites(editingSessionId);
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
